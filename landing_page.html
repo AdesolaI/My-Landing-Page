@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The In-Between · Adesola</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:      #F9F4EE;
+    --sand:       #E8D9C5;
+    --terra:      #C4714A;
+    --brown:      #3B2314;
+    --mid-brown:  #7A4F35;
+    --sage:       #8A9E7E;
+    --rose:       #C9897A;
+    --off-white:  #FDF8F3;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--brown);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 420px; height: 420px;
+    background: var(--terra);
+    opacity: 0.15;
+    border-radius: 50%;
+    top: -80px; right: -80px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 260px; height: 260px;
+    background: var(--rose);
+    opacity: 0.12;
+    border-radius: 50%;
+    bottom: 60px; left: -60px;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative; z-index: 2;
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--off-white);
+    line-height: 1.05;
+    margin-bottom: 28px;
+  }
+
+  h1 em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--terra);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--sand);
+    line-height: 1.6;
+    max-width: 420px;
+    margin-bottom: 48px;
+  }
+
+  .hero-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 380px;
+  }
+
+  .hero-form input {
+    background: rgba(249,244,238,0.08);
+    border: 1px solid rgba(232,217,197,0.3);
+    border-radius: 4px;
+    padding: 16px 20px;
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .hero-form input::placeholder { color: rgba(232,217,197,0.5); }
+  .hero-form input:focus { border-color: var(--terra); }
+
+  .btn {
+    background: var(--terra);
+    color: var(--off-white);
+    border: none;
+    border-radius: 4px;
+    padding: 18px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn:hover { background: var(--mid-brown); transform: translateY(-1px); }
+
+  .privacy-note {
+    font-size: 11px;
+    color: rgba(232,217,197,0.45);
+    margin-top: 4px;
+  }
+
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 80px 80px 40px;
+    position: relative; z-index: 2;
+  }
+
+  .guide-card {
+    background: var(--off-white);
+    border-radius: 8px;
+    padding: 48px 40px;
+    max-width: 340px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.35);
+    position: relative;
+  }
+  .guide-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--terra), var(--rose));
+    border-radius: 8px 8px 0 0;
+  }
+  .card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--brown);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .card-divider {
+    height: 1px;
+    background: var(--sand);
+    margin: 20px 0;
+  }
+  .card-contents { list-style: none; }
+  .card-contents li {
+    font-size: 13px;
+    color: var(--mid-brown);
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(232,217,197,0.4);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .card-contents li:last-child { border-bottom: none; }
+  .card-contents li::before {
+    content: '—';
+    color: var(--terra);
+    flex-shrink: 0;
+  }
+
+  /* ── FOR WHO ── */
+  .for-who {
+    background: var(--off-white);
+    padding: 120px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--brown);
+    line-height: 1.2;
+    margin-bottom: 28px;
+  }
+
+  .for-who p {
+    font-size: 16px;
+    color: var(--mid-brown);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .signs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sign-item {
+    background: var(--cream);
+    border-left: 3px solid var(--terra);
+    padding: 18px 22px;
+    border-radius: 0 6px 6px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--brown);
+    line-height: 1.5;
+  }
+
+  /* ── SECTIONS PREVIEW ── */
+  .sections-preview {
+    background: var(--cream);
+    padding: 120px 80px;
+  }
+
+  .sections-preview .inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .sections-preview h2 { text-align: center; margin-bottom: 60px; }
+
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .section-card {
+    background: var(--off-white);
+    border-radius: 6px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .section-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(59,35,20,0.1); }
+  .section-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sand);
+    transition: background 0.3s;
+  }
+  .section-card:hover::after { background: var(--terra); }
+
+  .sec-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--terra);
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--brown);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .sec-desc {
+    font-size: 14px;
+    color: var(--mid-brown);
+    line-height: 1.7;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-section {
+    background: var(--brown);
+    padding: 100px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .pull-section::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: var(--terra);
+    opacity: 0.08;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .pull-section blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--off-white);
+    line-height: 1.4;
+    max-width: 720px;
+    margin: 0 auto 28px;
+    position: relative; z-index: 1;
+  }
+  .pull-section cite {
+    font-size: 13px;
+    font-style: normal;
+    letter-spacing: 2px;
+    color: var(--terra);
+    text-transform: uppercase;
+    position: relative; z-index: 1;
+  }
+
+  /* ── ADESOLA ── */
+  .adesola-section {
+    background: var(--off-white);
+    padding: 120px 80px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .avatar-placeholder {
+    background: var(--sand);
+    border-radius: 50%;
+    aspect-ratio: 1;
+    max-width: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-style: italic;
+    color: var(--terra);
+    margin: 0 auto;
+    position: relative;
+  }
+  .avatar-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1.5px solid var(--sand);
+    border-radius: 50%;
+  }
+
+  .adesola-text h2 { margin-bottom: 20px; }
+  .adesola-text p { font-size: 16px; color: var(--mid-brown); line-height: 1.8; margin-bottom: 16px; }
+  .adesola-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--terra);
+    margin-top: 8px;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background: var(--terra);
+    padding: 100px 80px;
+    text-align: center;
+  }
+  .final-cta h2 {
+    color: var(--off-white);
+    margin-bottom: 16px;
+  }
+  .final-cta p {
+    font-size: 18px;
+    color: rgba(253,248,243,0.8);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto; margin-right: auto;
+  }
+  .final-cta .btn {
+    background: var(--off-white);
+    color: var(--terra);
+    font-size: 13px;
+  }
+  .final-cta .btn:hover { background: var(--cream); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown);
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-size: 12px;
+    color: rgba(232,217,197,0.4);
+  }
+  footer a {
+    font-size: 12px;
+    color: var(--terra);
+    text-decoration: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 60px 28px; }
+    .hero-visual { display: none; }
+    .for-who, .adesola-section { grid-template-columns: 1fr; padding: 80px 28px; gap: 40px; }
+    .sections-preview, .pull-section, .final-cta { padding: 80px 28px; }
+    footer { flex-direction: column; gap: 12px; padding: 32px 28px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Free Guide · Adesola Erinoluwa</p>
+    <h1>The<br/><em>In-Between</em></h1>
+    <p class="hero-sub">A gentle guide for women who survived — and are now learning to live.</p>
+    <div class="hero-form">
+      <input type="text" placeholder="Your first name"/>
+      <input type="email" placeholder="Your email address"/>
+      <button class="btn">Send me the guide →</button>
+      <p class="privacy-note">No spam. Just the guide, and occasional gentle truth from Adesola.</p>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="guide-card">
+      <p class="card-label">Free Download</p>
+      <p class="card-title">The<br/>In-Between</p>
+      <div class="card-divider"></div>
+      <ul class="card-contents">
+        <li>Why you feel empty instead of free</li>
+        <li>You're not lost — you're unmapped</li>
+        <li>Rediscovering what you simply like</li>
+        <li>The voices that filled the silence</li>
+        <li>Finding one true thing about you</li>
+        <li>What this season is actually for</li>
+        <li>7 sections · Reflection prompts included</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="for-who">
+  <div>
+    <p class="section-label">This is for you if…</p>
+    <h2>You're out of the storm, but you don't recognise the silence</h2>
+    <p>You did it. You got through the hardest part. But now, instead of relief, there's a strange hollowness — like you survived the fire but forgot who you were before it.</p>
+    <p>You're not broken. You're in the in-between. And this guide was made for exactly this moment.</p>
+  </div>
+  <div class="signs">
+    <div class="sign-item">"I thought I'd feel free. I just feel... nothing."</div>
+    <div class="sign-item">"I don't know what I like anymore. I forgot to notice."</div>
+    <div class="sign-item">"I don't trust myself. Everything feels uncertain."</div>
+    <div class="sign-item">"I'm out of it — but I don't know who I am now."</div>
+    <div class="sign-item">"I keep waiting for the next thing to go wrong."</div>
+  </div>
+</section>
+
+<!-- SECTIONS PREVIEW -->
+<section class="sections-preview">
+  <div class="inner">
+    <p class="section-label" style="text-align:center">What's inside</p>
+    <h2>Seven sections. No rushing.</h2>
+    <div class="sections-grid">
+      <div class="section-card">
+        <p class="sec-num">01</p>
+        <p class="sec-title">You Made It Out</p>
+        <p class="sec-desc">Permission to acknowledge your survival — before you do anything else with it.</p>
+      </div>
+      <div class="section-card">
+        <p class="sec-num">02</p>
+        <p class="sec-title">Why You Feel Empty Instead of Free</p>
+        <p class="sec-desc">Language for the flatness that comes after the emergency ends.</p>
+      </div>
+      <div class="section-card">
+        <p class="sec-num">03</p>
+        <p class="sec-title">You're Not Lost — You're Unmapped</p>
+        <p class="sec-desc">Reframing the disorientation of becoming as sacred, not broken.</p>
+      </div>
+      <div class="section-card">
+        <p class="sec-num">04</p>
+        <p class="sec-title">What She Likes</p>
+        <p class="sec-desc">The tiniest breadcrumbs back to yourself — starting with what you simply enjoy.</p>
+      </div>
+      <div class="section-card">
+        <p class="sec-num">05</p>
+        <p class="sec-title">The Voices That Filled the Silence</p>
+        <p class="sec-desc">Separating what you actually believe from what was placed in you.</p>
+      </div>
+      <div class="section-card">
+        <p class="sec-num">06</p>
+        <p class="sec-title">One True Thing About You</p>
+        <p class="sec-desc">Finding the one thread of identity you can hold while everything else settles.</p>
+      </div>
+      <div class="section-card">
+        <p class="sec-num">07</p>
+        <p class="sec-title">What the In-Between Is For</p>
+        <p class="sec-desc">Why this season isn't wasted time — and what it's quietly doing in you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section class="pull-section">
+  <blockquote>"You don't need to know who you are yet. You just need to stay curious about who is emerging."</blockquote>
+  <cite>— Adesola · Personal Trainer for the Mind</cite>
+</section>
+
+<!-- ADESOLA -->
+<section class="adesola-section">
+  <div class="avatar-placeholder">A</div>
+  <div class="adesola-text">
+    <p class="section-label">Your guide</p>
+    <h2>Hi, I'm Adesola</h2>
+    <p>I'm a Personal Trainer for the Mind — I help women soften self-doubt, find their calm, and move through life with quiet confidence.</p>
+    <p>I created The In-Between because I know this exact season. I know what it feels like to survive something hard and then stand in the quiet, wondering who you are now. I know the strange grief of it. The numbness. The slow, tentative rediscovery.</p>
+    <p>This guide is what I wish someone had handed me. Take it slowly. You're in good company.</p>
+    <p class="adesola-name">— Adesola · @adesola.erinoluwa</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <p class="section-label" style="color:rgba(253,248,243,0.6)">Ready?</p>
+  <h2>You don't have to figure it all out today.</h2>
+  <p>Start with one section. One question. One honest answer to yourself.</p>
+  <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Get the free guide →</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Adesola Erinoluwa · Personal Trainer for the Mind</p>
+  <a href="https://instagram.com/adesola.erinoluwa">@adesola.erinoluwa</a>
+</footer>
+
+</body>
+</html>
